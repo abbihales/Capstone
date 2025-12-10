@@ -1,0 +1,435 @@
+/* Prevent adjustments of font size after orientation changes in IE on Windows Phone and in iOS. */
+html {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+  
+  /* Apply a natural box layout model to all elements */
+  * {
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+  }
+  
+  /* --------------------------- BODY --------------------------- */
+  body {
+    font-family: $defaultFont;
+    font-weight: $lightWeight;
+    min-width: 320px;
+  }
+  
+  /* --------------------------- HEADER --------------------------- */
+  #headerWrapper {
+    background-color: white;
+    width: 100%;
+  }
+  
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem $gutter;
+  
+    img {
+      max-width: 250px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+  
+  /* --------------------------- NAVIGATION BAR --------------------------- */
+  #navWrapper {
+    background-color: #4c3b51;
+    width: 100%;
+  }
+  
+  nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: none;
+    font-size: 1.2rem;
+  
+    li {
+      text-align: center;
+  
+      a {
+        color: white;
+        display: block;
+        padding: 1rem $gutter;
+        text-decoration: none;
+        transition: background 0.3s ease;
+  
+        &:hover {
+          background-color: rgba(255, 255, 255, 0.1);
+        }
+      }
+  
+      &.active a {
+        background-color: rgb(91, 76, 91);
+      }
+    }
+  }
+  
+  nav ul.active {
+    display: block;
+  }
+  
+  /* --------------------------- HAMBURGER BUTTON --------------------------- */
+  #hamburgerBtn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+  
+  #hamburgerBtn span {
+    position: absolute;
+    left: 22%;
+    width: 56%;
+    height: 3px;
+    background: $pColor;
+    border-radius: 2px;
+  }
+  
+  #hamburgerBtn span:nth-child(1) {
+    top: 25%;
+  }
+  #hamburgerBtn span:nth-child(2) {
+    top: 45%;
+  }
+  #hamburgerBtn span:nth-child(3) {
+    top: 65%;
+  }
+  
+  /* Transform into X when clicked */
+  #hamburgerBtn.open span:nth-child(1) {
+    transform: rotate(45deg);
+    top: 45%;
+  }
+  
+  #hamburgerBtn.open span:nth-child(2) {
+    opacity: 0;
+  }
+  
+  #hamburgerBtn.open span:nth-child(3) {
+    transform: rotate(-45deg);
+    top: 45%;
+  }
+  
+  /* --------------------------- DESKTOP NAVIGATION --------------------------- */
+  @media (min-width: 768px) {
+    header {
+      img {
+        max-width: 350px;
+      }
+    }
+  
+    #hamburgerBtn {
+      display: none;
+    }
+  
+    nav ul {
+      display: flex !important;
+      flex-direction: row;
+      justify-content: center;
+      gap: 0;
+  
+      li a {
+        padding: 1.25rem 2rem;
+      }
+    }
+  }
+  
+  /* --------------------------- SMALLER SCREENS --------------------------- */
+  @media (max-width: 767px) {
+    header img {
+      max-width: 180px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    header img {
+      max-width: 150px;
+    }
+  }
+  
+  /* --------------------------- MAIN --------------------------- */
+  main {
+    h1 {
+      padding: 1rem $gutter .5rem $gutter;
+      font-size: 1.5rem;
+      color: rgb(36, 35, 35);
+      font-weight: $lightWeight;
+    }
+  
+    h2 {
+      font-weight: $lightWeight;
+      color:rgb(36, 35, 35);
+    }
+  
+    p {
+      padding: 0.5rem $gutter;
+      color: rgb(36, 35, 35);
+      line-height: $leading;
+    }
+  
+    h3 {
+      font-weight: $lightWeight;
+      color: $tColor;
+      font-style: italic;
+    }
+  
+    h1,
+    h2,
+    h3,
+    p {
+      padding-left: $gutter;
+    }
+  }
+  
+  .hero {
+    position: relative;
+  
+    video {
+      width: 100%;
+      height: auto;
+    }
+  
+    div {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      color: white;
+      text-align: center;
+      background: linear-gradient(
+        90deg,
+        rgba(69, 46, 71, 0.7) 0%,
+        rgba(69, 46, 71, 0.7) 55%,
+        rgba(69, 46, 71, 0.7) 100%
+      );
+      
+      padding: 10px;
+  
+      h3 {
+        font-weight: $lightWeight;
+        font-size: 1.5rem;
+        color: white;
+      }
+  
+      p {
+        color: white;
+        font-weight: $lightWeight;
+        font-size: 1.2rem;
+  
+        a {
+          color: $sColor;
+        }
+      }
+    }
+  }
+  
+/* --------------------------- CARD STUFF --------------------------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $gutter;
+  justify-items: center;
+  padding: 1rem $gutter;
+}
+
+/* Make the third card span both columns and center it */
+.card:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.card {
+  background-color: white;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+
+  h2 {
+    color: black;
+    font-weight: $lightWeight;
+    font-size: 1.5rem;
+    padding: 1.5rem 1rem 1rem 1rem;
+    margin: 0;
+    text-align: center;
+  }
+
+  .card-image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f7fafc;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  p {
+    color: $pColor;
+    padding: 1rem 1.5rem 1.5rem 1.5rem;
+    margin: 0;
+    line-height: $leading;
+    font-size: 0.95rem;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card:nth-child(3) {
+    grid-column: 1;
+  }
+}
+
+/* --------------------------- CLIENTS SECTION --------------------------- */
+.clients-section {
+  padding: 3rem $gutter;
+  text-align: center;
+  background-color: #f7fafc;
+
+  h2 {
+    color: $tColor;
+    font-weight: $lightWeight;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  .clients-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+
+    img {
+      max-width: 150px;
+      height: auto;
+      filter: grayscale(100%);
+      opacity: 0.7;
+      transition: all 0.3s ease;
+
+      &:hover {
+        filter: grayscale(0%);
+        opacity: 1;
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .clients-section {
+    .clients-logos {
+      gap: 1.5rem;
+
+      img {
+        max-width: 100px;
+      }
+    }
+  }
+}
+  
+/* --------------------------- FOOTER --------------------------- */
+/* --------------------------- FOOTER --------------------------- */
+#footerWrapper {
+  background-color: #4c3b51;
+}
+
+footer {
+  font-size: 1.2rem;
+  padding: 1rem $gutter;
+  color: white;
+  text-align: center;
+  line-height: $leading;
+
+  a {
+    color: $sColor;
+  }
+
+  .phone {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    
+    a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .locations {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin: 2rem auto;
+    max-width: 1200px;
+
+    .location-card {
+      background-color: rgba(255, 255, 255, 0.1);
+      padding: 1.5rem;
+      border-radius: 8px;
+      
+      h3 {
+        color: white;
+        font-weight: $lightWeight;
+        font-size: 1.3rem;
+        margin: 0 0 0.5rem 0;
+        font-style: normal;
+      }
+
+      p {
+        color: white;
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+      }
+    }
+  }
+
+  .legal {
+    margin-top: 2rem;
+    color: white;
+    font-size: 1rem;
+  }
+}
+
+/* Responsive for location cards */
+@media (max-width: 900px) {
+  footer .locations {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}

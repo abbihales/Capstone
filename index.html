@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Desgin Studio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      media="screen"
+      href="css/styles.min.css"
+    />
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  </head>
+
+  <body>
+    <div id="headerWrapper">
+      <header>
+        <img
+          src="images/header2x.png"
+          alt="logo"
+          srcset="images/header1x.png 1x, images/header2x.png 2x, images/header3x.png 3x"
+        />
+      
+        <div id="hamburgerBtn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        
+      </header>
+    </div>
+    <!-- end header wrapper -->
+
+    <div id="navWrapper">
+      <nav>
+        <ul id="primaryNav">
+          <li><a href="#">Clients</a></li>
+          <li><a href="#">About</a></li>
+          <li class="active"><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <!-- end of Nav Wrapper -->
+
+    <div id="mainWrapper">
+      <main>
+        <h1>We help show your best design.</h1>
+        <div class="hero">
+          <video autoplay muted playsinline loop width="960" height="540">
+            <source src="media/herovideo.mp4" type="video/webm" />
+            <source src="media/herovideo.mp4" type="video/mp4" />
+          </video>
+          <div>
+            <h3>Award Winning Design </h3>
+          
+          </div>
+        </div>
+        <!--End of Video-->
+        <h2>Why choose us?</h2>
+        <p>
+        
+          We combine creativity with technology to deliver websites that attract visitors, keep them engaged, and turn them into loyal customers. Our collaborative approach ensures your vision is reflected in every pixel.
+        </p>
+
+      
+<!--Cards start here-->
+<div class="cards">
+  <!--Card 1-->
+  <div class="card">
+    <h2>Branding</h2>
+    <div class="card-image">
+      <img src="help-branding.webp" alt="Branding">
+    </div>
+    <ul>
+      <li><strong>Branding:</strong></li>
+      <li>Build a strong and memorable identity.</li>
+      <li>Reflect your business values.</li>
+      <li>Design logos, color schemes, and visuals.</li>
+      <li>Make your brand instantly recognizable.</li>
+    </ul>  </div>
+  
+  <!--Card 2-->
+  <div class="card">
+    <h2>Design</h2>
+    <div class="card-image">
+      <img src="help-design.webp" alt="Design">
+    </div>
+    <ul>
+      <li>Create visually striking layouts.</li>
+      <li>Focus on user-friendly interfaces.</li>
+      <li>Engage visitors with seamless experiences.</li>
+    </ul>  </div>
+  
+  <!--Card 3-->
+  <div class="card">
+    <h2>Development</h2>
+    <div class="card-image">
+      <img src="help-development.webp" alt="Development">
+    </div>
+    <ul>
+      <li>Build a strong and memorable identity.</li>
+      <li>Reflect your business values.</li>
+      <li>Design logos, color schemes, and visuals.</li>
+      <li>Make your brand instantly recognizable.</li>
+    </ul>  </div>
+
+  <!--Card 4-->
+  <div class="card">
+    <h2>Marketing</h2>
+    <div class="card-image">
+      <img src="help-marketing.webp" alt="Marketing">
+    </div>
+    <ul>
+      <li>Reach the right audience effectively.</li>
+      <li>Use social media and SEO strategies.</li>
+      <li>Grow your brand and attract loyal customers.</li>
+    </ul>  </div>
+</div>
+          <!--End of card 3-->
+        </div>
+        <!-- End of Cards -->
+
+  <!-- Clients Section -->
+<section class="clients-section">
+  <h2>Clients who trust us</h2>
+  <div class="clients-logos">
+    <img src="images/client-A.webp" alt="Client A">
+    <img src="images/client-B.webp" alt="Client B">
+    <img src="images/client-C.webp" alt="Client C">
+    <img src="images/client-D.webp" alt="Client D">
+    <img src="images/client-E.webp" alt="Client E">
+    <img src="images/client-F.webp" alt="Client F">
+  </div>
+</section>
+      </main>
+    </div>
+    <!-- End of Main Wrapper -->
+
+    <div id="footerWrapper">
+      <footer>
+        <!-- Phone Number -->
+        <p class="phone">
+          <a href="tel:8013424998">801-342-4998</a>
+        </p>
+    
+        <!-- Location Cards -->
+        <div class="locations">
+          <div class="location-card">
+            <h3>Design Studio</h3>
+            <p>123 Main Street<br>
+            Salt Lake City, UT 84101</p>
+          </div>
+    
+          <div class="location-card">
+            <h3>Design Studio</h3>
+            <p>456 River Road<br>
+            Boise, ID 83702</p>
+          </div>
+    
+          <div class="location-card">
+            <h3>Design Studio</h3>
+            <p>789 Desert Drive<br>
+            Phoenix, AZ 85001</p>
+          </div>
+        </div>
+    
+        <!-- Copyright -->
+        <p class="legal">
+          &copy; <span id="year"></span> &bull; Abbi Hales
+        </p>
+      </footer>
+    </div>
+    
+    <script>
+      // Auto-update year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+    <!-- end footer wrapper -->
+    <!-- End of Footer Wrapper -->
+    <script src="js/scripts.js"></script>
+  </body>
+</html>
